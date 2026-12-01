@@ -1,0 +1,162 @@
+
+.plan-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2ch;
+}
+
+.calendar {
+  flex: 0 0 auto;
+  width: 35ch;
+  margin-top: 0;
+}
+
+.month-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  margin-bottom: var(--line-height);
+}
+
+.month-label {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.month-step {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.month-step:hover,
+.month-step:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+.month-grid {
+  width: 35ch;
+}
+
+.month-table {
+  width: 35ch;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.month-table col {
+  width: 5ch;
+}
+
+.month-table th,
+.month-table td {
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: var(--line-height);
+  text-align: right;
+  vertical-align: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.month-table thead th {
+  color: var(--text-color-alt);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.day {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-color-alt);
+  text-align: right;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+
+.day.is-archived {
+  color: var(--text-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.day.is-selected {
+  font-weight: var(--font-weight-bold);
+}
+
+.day.is-today {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.day.is-selected {
+  font-weight: var(--font-weight-bold);
+}
+
+.day:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.day-view + .day-view {
+  margin-top: calc(var(--line-height) * 2);
+}
+
+.day-view-head {
+  display: flex;
+  align-items: baseline;
+  gap: 2ch;
+  margin-bottom: calc(var(--line-height) * 1.5);
+}
+
+.day-view-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+}
+
+.day-view-back {
+  color: var(--text-color-alt);
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.day-letters {
+  display: grid;
+  gap: var(--line-height);
+}
+
+.day-letter p {
+  margin: 0;
+}
+
+.day-letter .letter-meta {
+  color: var(--text-color-alt);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.day-letter .letter-body {
+  max-width: 66ch;
+  white-space: pre-wrap;
+}
+
+.day-empty {
+  margin: 0;
+  color: var(--text-color-alt);
+}

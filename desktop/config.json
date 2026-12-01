@@ -1,0 +1,7 @@
+{
+  "modelPort": 8080,
+  "simPort": 4174,
+  "modelPath": "",
+  "llamaServerPath": "",
+  "simArgs": ["--serve", "--port", "4174"]
+}

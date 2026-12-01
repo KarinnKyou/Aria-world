@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letters</title>
+  </head>
+  <body class="letters-page">
+    <header class="letters-head">
+      <h1 class="letters-title">Letters</h1>
+      <a class="letters-back" id="letters-back" href="./index.html">back to the house</a>
+      <p class="letters-sub">
+        Delivered at half past nine, taken away at half past four. Nothing comes or goes on a Sunday.
+      </p>
+    </header>
+
+    <main>
+      <hr />
+      <section class="compose">
+        <h2 class="compose-title">Write</h2>
+        <form id="letter-form" class="compose-form">
+          <label class="visually-hidden" for="letter-body">Your letter</label>
+          <textarea
+            id="letter-body"
+            class="letter-input"
+            rows="9"
+            spellcheck="true"
+            placeholder="Write on the paper."
+          ></textarea>
+          <p class="compose-row">
+            <button type="submit" id="post-letter" class="post-button">put it in the mailbox</button>
+            <span class="compose-status" id="compose-status" role="status"></span>
+          </p>
+        </form>
+      </section>
+      <hr />
+      <section id="timeline" class="timeline"></section>
+    </main>
+
+    <script type="module" src="/src/letters.ts"></script>
+  </body>
+</html>

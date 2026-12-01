@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aria</title>
+  </head>
+  <body>
+    <table class="header">
+      <tr>
+        <td colspan="2" rowspan="2" class="width-auto">
+          <h1 class="title">Aria's World</h1>
+          <span class="subtitle">running locally, one day at a time</span>
+        </td>
+        <th>Day</th>
+        <td class="width-min" id="meta-day">—</td>
+      </tr>
+      <tr>
+        <th>Weather</th>
+        <td class="width-min" id="meta-weather">—</td>
+      </tr>
+      <tr>
+        <th class="width-min">Activity</th>
+        <td class="width-auto" id="live-sentence">—</td>
+        <th class="width-min">Now</th>
+        <td id="meta-now">—</td>
+      </tr>
+    </table>
+
+    <figure>
+      <pre id="plan"></pre>
+    </figure>
+
+    <hr />
+
+    <section id="journal-section">
+      <h2>JOURNAL <span class="count" id="journal-count"></span></h2>
+      <div class="journal" id="journal"></div>
+    </section>
+
+    <hr id="diary-rule" hidden />
+
+    <section id="tv-section" hidden>
+      <h2>TELEVISION</h2>
+      <div id="tv-lines" class="journal"></div>
+    </section>
+
+    <section id="letters-section" hidden>
+      <h2>LETTERS IN <span class="count" id="letters-in-count"></span></h2>
+      <div id="letters-in" class="day-letters"></div>
+      <h2>LETTERS OUT <span class="count" id="letters-out-count"></span></h2>
+      <div id="letters-out" class="day-letters"></div>
+    </section>
+
+    <section id="diary-section" hidden>
+      <h2>DIARY</h2>
+      <p class="prose" id="diary"></p>
+    </section>
+    <hr id="archive-rule" hidden />
+
+    <section id="archive-day" hidden>
+      <h2 id="archive-title"></h2>
+      <div id="archive-body"></div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

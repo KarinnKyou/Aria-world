@@ -1,0 +1,54 @@
+{
+  "name": "aria-world",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A one-screen, line-drawn world where a local model lives one day at a time: SVG renderer, plain-text simulation, Electron shell.",
+  "main": "desktop/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:console": "node scripts/console-check.mjs",
+    "sim:build": "tsc -p tsconfig.sim.json && node scripts/mark-cjs.mjs",
+    "sim": "pnpm sim:build && node var/sim-build/sim/run.js",
+    "bench": "pnpm sim:build && node var/sim-build/sim/bench.js",
+    "test": "pnpm sim:build && node --test \"var/sim-build/sim/*.test.js\"",
+    "check:sim": "node scripts/sim-check.mjs",
+    "check:banned": "node scripts/banned-words.mjs",
+    "tv:fetch": "pnpm sim:build && node scripts/tv-fetch.mjs",
+    "shot": "pwsh -NoProfile -File scripts/shot.ps1",
+    "feed": "node scripts/ui-feed.mjs",
+    "live": "pnpm sim:build && node var/sim-build/sim/run.js --hours 6 --speed 60 --serve --port 4173",
+    "days": "node scripts/days-serve.mjs",
+    "desktop": "node scripts/desktop.mjs",
+    "desktop:pack": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "electron": "45.4.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.5"
+  },
+  "build": {
+    "appId": "world.aria.desktop",
+    "productName": "AriaWorld",
+    "directories": {
+      "output": "desktop/dist",
+      "buildResources": "build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "desktop/**/*",
+      "!desktop/dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}

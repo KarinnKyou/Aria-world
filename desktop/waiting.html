@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aria's World</title>
+    <style>
+      :root {
+        --bg: #f7f7f5;
+        --fg: #1a1a1a;
+        --dim: #6b6b6b;
+        --line: #1a1a1a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111;
+          --fg: #eee;
+          --dim: #9a9a9a;
+          --line: #eee;
+        }
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+        font-size: 16px;
+        line-height: 1.2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #shell-drag {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 26px;
+        -webkit-app-region: drag;
+      }
+      p {
+        margin: 0;
+        color: var(--dim);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shell-drag"></div>
+    <p>starting the day&hellip;</p>
+  </body>
+</html>
